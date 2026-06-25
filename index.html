@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Brenen's Restaurant Group internal team portal.">
+<title>Brenen's Restaurant Group — Team Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1c1c;
+    --ink-soft:#5a5651;
+    --cream:#f4f2ee;        /* soft marble white */
+    --paper:#ffffff;
+    --espresso:#1a1a1a;     /* BRG charcoal — header bands, nav, footer */
+    --line:#e6e2da;
+    --line-strong:#cfc8ba;
+    --gold:#b8973a;         /* BRG signature gold */
+    --gold-deep:#977a2a;
+    --accent:#b8973a;       /* default / all concepts = BRG gold */
+    --accent-deep:#977a2a;
+    --accent-soft:#f3ecd9;
+    --shadow:0 1px 2px rgba(26,26,26,.05),0 10px 30px rgba(26,26,26,.07);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(245,238,226,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1120px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit}
+  .mark{width:44px;height:44px;border-radius:7px;background:var(--espresso);color:var(--gold);display:grid;place-items:center;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:25px;box-shadow:inset 0 0 0 1.5px var(--gold),var(--shadow);transition:.3s}
+  .brand-txt b{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:.07em;display:block;line-height:1.05}
+  .brand-txt span{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft)}
+  nav{margin-left:auto;display:flex;gap:4px;background:var(--paper);padding:5px;border-radius:11px;border:1px solid var(--line)}
+  .tab{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--ink-soft);padding:9px 17px;border-radius:8px;cursor:pointer;transition:.18s}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--espresso);color:var(--cream)}
+
+  /* brand bar */
+  .brandbar{background:var(--paper);border-bottom:1px solid var(--line)}
+  .brandbar-inner{max-width:1120px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:10px;overflow-x:auto}
+  .blabel{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap;margin-right:4px}
+  .bchip{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--line-strong);background:transparent;color:var(--ink-soft);padding:7px 15px;border-radius:99px;cursor:pointer;transition:.16s;white-space:nowrap;display:flex;align-items:center;gap:8px}
+  .bchip .dot{width:9px;height:9px;border-radius:50%;background:var(--bc)}
+  .bchip:hover{color:var(--ink);border-color:var(--bc)}
+  .bchip.active{background:var(--bc);border-color:var(--bc);color:#fff}
+  .bchip.active .dot{background:rgba(255,255,255,.85)}
+
+  main{max-width:1120px;margin:0 auto;padding:0 24px 80px}
+  .view{display:none;animation:fade .35s ease}
+  .view.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .hero{background:var(--espresso);color:#fff;padding:46px 44px 42px;border-radius:16px;margin:28px 0 34px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border:1.5px solid rgba(184,151,58,.25);border-radius:10px;transform:rotate(12deg);pointer-events:none}
+  .eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .eyebrow .tag{background:rgba(184,151,58,.16);color:var(--gold);padding:3px 11px;border-radius:6px;letter-spacing:.07em;border:1px solid rgba(184,151,58,.3)}
+  .hero h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.01em;max-width:22ch;color:#fff}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p{margin-top:16px;max-width:56ch;color:#d4cfc4;font-size:16px;position:relative;z-index:1}
+  @media(max-width:560px){.hero{padding:34px 26px 32px}}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-soft);padding:7px 14px;border-radius:99px;cursor:pointer;transition:.16s}
+  .chip:hover{border-color:var(--accent);color:var(--ink)}
+  .chip.active{background:var(--espresso);border-color:var(--espresso);color:var(--cream)}
+  .count{margin-left:auto;font-size:13px;color:var(--ink-soft)}
+  .state-select{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);padding:7px 32px 7px 14px;border-radius:99px;cursor:pointer;transition:.16s;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a5651' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+  .state-select:hover{border-color:var(--gold)}
+  .state-select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px var(--accent-soft)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  .job{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:.2s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .job:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .job::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--jc,var(--accent))}
+  .job .brandtag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--jc,var(--accent-deep));display:flex;align-items:center;gap:7px;margin-bottom:7px}
+  .job .brandtag .dot{width:8px;height:8px;border-radius:50%;background:var(--jc,var(--accent))}
+  .job .dept{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .job h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:21px;margin:5px 0 12px;letter-spacing:-.01em;line-height:1.15}
+  .meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .pill{font-size:12.5px;font-weight:600;background:var(--cream);border:1px solid var(--line);padding:4px 11px;border-radius:7px;color:var(--ink-soft)}
+  .pill.pay{background:#eef2e8;border-color:#d6e0c4;color:#5d6a48}
+  .job p.desc{font-size:14.5px;color:var(--ink-soft);flex:1}
+  .job .foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .foot-actions{display:flex;align-items:center;gap:8px}
+  .ago{font-size:12.5px;color:#a59581}
+  .apply{font:inherit;font-size:13.5px;font-weight:600;background:var(--espresso);color:var(--cream);border:0;padding:9px 16px;border-radius:8px;cursor:pointer;transition:.16s;text-decoration:none;display:inline-block}
+  .apply:hover{background:var(--accent-deep)}
+  .del{font:inherit;font-size:13px;font-weight:600;background:transparent;color:#a59581;border:1px solid var(--line-strong);padding:8px 13px;border-radius:8px;cursor:pointer;transition:.16s}
+  .del:hover{border-color:#c0392b;color:#c0392b;background:#fcf0ee}
+
+  .empty{text-align:center;padding:70px 20px;color:var(--ink-soft)}
+  .empty svg{margin-bottom:14px;opacity:.5}
+
+  .layout{display:grid;grid-template-columns:1fr 360px;gap:34px;align-items:start}
+  @media(max-width:820px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .card h2{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
+  .card .sub{font-size:14px;color:var(--ink-soft);margin-bottom:22px}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+  .field{margin-bottom:17px}
+  input,select,textarea{width:100%;font:inherit;font-size:14.5px;color:var(--ink);background:var(--cream);border:1px solid var(--line-strong);border-radius:9px;padding:11px 13px;transition:.16s}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+  textarea{resize:vertical;min-height:120px;line-height:1.5}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  @media(max-width:480px){.row{grid-template-columns:1fr}}
+  .btn{font:inherit;font-size:15px;font-weight:600;background:var(--espresso);color:var(--cream);border:0;padding:13px 22px;border-radius:9px;cursor:pointer;transition:.18s;width:100%}
+  .btn:hover{background:var(--accent-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+  .btn.ghost:hover{background:var(--cream);color:var(--ink)}
+  .btn.danger{background:#c0392b}
+  .btn.danger:hover{background:#9a2c20}
+
+  .aside{background:var(--espresso);color:var(--cream);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .aside h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:19px;margin-bottom:12px;color:var(--cream)}
+  .aside p{font-size:14px;color:#d6c7b3;margin-bottom:14px}
+  .aside ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .aside li{font-size:13.5px;color:#e3d7c5;display:flex;gap:10px;align-items:flex-start}
+  .aside li b{color:var(--gold);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1}
+
+  .msg{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:14px;position:relative;overflow:hidden}
+  .msg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--jc,var(--accent))}
+  .msg .head{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .who{width:34px;height:34px;border-radius:9px;background:var(--jc,var(--accent));color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0}
+  .msg .name{font-weight:600;font-size:14.5px}
+  .msg .brandmini{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--jc,var(--accent-deep))}
+  .msg .topic{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--cream);border:1px solid var(--line);padding:3px 9px;border-radius:6px;color:var(--ink-soft)}
+  .msg .when{font-size:12.5px;color:#a59581;margin-left:auto}
+  .msg .body{font-size:14.5px;color:var(--ink-soft);white-space:pre-wrap}
+
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--espresso);color:var(--cream);padding:14px 22px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(46,32,23,.25);opacity:0;pointer-events:none;transition:.3s;z-index:100}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:40px 0 18px;flex-wrap:wrap;border-top:2px solid var(--gold);padding-top:18px}
+  .section-head h2{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:24px;letter-spacing:-.01em}
+  .section-head .note{font-size:13px;color:var(--ink-soft)}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(33,23,17,.5);backdrop-filter:blur(3px);display:none;place-items:center;z-index:90;padding:20px}
+  .modal-bg.show{display:grid}
+  .modal{background:var(--paper);border-radius:16px;padding:30px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto}
+  .modal-wide{max-width:540px}
+  .modal h2{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:22px;margin-bottom:6px}
+  footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;font-size:12.5px;color:#a59581}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#" onclick="return false">
+      <div class="mark" id="mark">B</div>
+      <div class="brand-txt"><b>BRENEN'S</b><span>Restaurant Group · Team Portal</span></div>
+    </a>
+    <nav>
+      <button class="tab active" data-view="jobs">Job Board</button>
+      <button class="tab" data-view="voice">Talk to Ownership</button>
+    </nav>
+  </div>
+</header>
+
+<div class="brandbar">
+  <div class="brandbar-inner" id="brandbar"><span class="blabel">Viewing</span></div>
+</div>
+
+<main>
+  <!-- ============ JOBS ============ -->
+  <section class="view show" id="jobs">
+    <div class="hero">
+      <div class="eyebrow"><span id="heroTag" class="tag">All concepts</span> Internal openings · Since 1986</div>
+      <h1 id="jobsTitle">One team, <em>five concepts</em>, room to grow.</h1>
+      <p id="jobsLede">Open roles across Brenz Pizza, Il Forno, Brenen's Café, Sazón, and Breezy. See something that fits — or pass it to someone who'd be a great addition.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="filters"></div>
+      <select id="stateFilter" class="state-select" aria-label="Filter by state"></select>
+      <div class="count" id="jobCount"></div>
+    </div>
+
+    <div class="grid" id="jobGrid"></div>
+
+    <div class="section-head">
+      <h2>Post an opening</h2>
+      <span class="note">Manager-only — you'll be asked for the passcode before it goes live.</span>
+    </div>
+    <div class="card" style="max-width:660px">
+      <div class="row">
+        <div class="field">
+          <label for="jBrand">Concept</label>
+          <select id="jBrand"></select>
+        </div>
+        <div class="field">
+          <label for="jTitle">Role title</label>
+          <input id="jTitle" placeholder="e.g. Pizzaiolo">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="jDept">Department</label>
+          <select id="jDept">
+            <option>Front of House</option>
+            <option>Kitchen</option>
+            <option>Bakery</option>
+            <option>Catering</option>
+            <option>Management</option>
+            <option>Support / Office</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="jLoc">Location</label>
+          <input id="jLoc" placeholder="e.g. Chapel Hill, NC">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="jType">Employment type</label>
+          <select id="jType">
+            <option>Full-time</option><option>Part-time</option><option>Seasonal</option><option>Temporary</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="jPay">Pay range</label>
+          <input id="jPay" placeholder="e.g. $16–$20 / hr">
+        </div>
+      </div>
+      <div class="field">
+        <label for="jDesc">Description</label>
+        <textarea id="jDesc" placeholder="What the role involves, shift expectations, and what makes a great fit."></textarea>
+      </div>
+      <button class="btn" id="postJobBtn">Post to board</button>
+    </div>
+  </section>
+
+  <!-- ============ VOICE ============ -->
+  <section class="view" id="voice">
+    <div class="hero">
+      <div class="eyebrow"><span class="tag">Direct line</span> Open line to ownership</div>
+      <h1>Tell us what's <em>working</em> — and what isn't.</h1>
+      <p>This goes straight to ownership. Ideas, concerns, a win worth celebrating, or something that needs fixing — we read every one. Your name comes with it so we can follow up with you directly.</p>
+    </div>
+
+    <div class="layout">
+      <div class="card">
+        <h2>Write to ownership</h2>
+        <p class="sub">Honest and specific helps us act faster.</p>
+        <div class="row">
+          <div class="field">
+            <label for="mName">Your name</label>
+            <input id="mName" placeholder="First and last">
+          </div>
+          <div class="field">
+            <label for="mEmail">Email</label>
+            <input id="mEmail" type="email" placeholder="you@brenensrg.com">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="mBrand">Which concept?</label>
+            <select id="mBrand"></select>
+          </div>
+          <div class="field">
+            <label for="mTopic">Topic</label>
+            <select id="mTopic">
+              <option>General</option><option>An idea</option><option>A concern</option>
+              <option>Scheduling</option><option>Pay &amp; benefits</option>
+              <option>A win to celebrate</option><option>Facilities / equipment</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mBody">Message</label>
+          <textarea id="mBody" placeholder="What's on your mind? The more specific, the better."></textarea>
+        </div>
+        <button class="btn" id="sendMsgBtn">Send to ownership</button>
+      </div>
+
+      <aside class="aside">
+        <h3>How this works</h3>
+        <p>A direct channel to the people who run the group. No middle layer.</p>
+        <ul>
+          <li><b>1</b><span>You write — ownership sees it the same day.</span></li>
+          <li><b>2</b><span>If it needs a reply, we reach out by email.</span></li>
+          <li><b>3</b><span>Patterns shape real decisions across all five concepts.</span></li>
+        </ul>
+        <p style="margin-top:18px;margin-bottom:0;font-size:12.5px;color:#a39e95">Since 1986, our staff has been our edge. This keeps it that way.</p>
+      </aside>
+    </div>
+
+    <div class="section-head">
+      <h2>Your submissions</h2>
+      <span class="note">Private — only you see these, and only on this device this session.</span>
+    </div>
+    <div id="msgList"></div>
+  </section>
+</main>
+
+<footer>© 2026 Brenen's Restaurant Group, Inc. · Internal use only · Brenz Pizza Co. · Il Forno · Brenen's Café · Sazón · Breezy</footer>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2 id="mdTitle">Thanks — that's in.</h2>
+    <p class="sub" id="mdBody" style="font-size:14.5px;color:var(--ink-soft);margin:8px 0 22px"></p>
+    <button class="btn" id="modalDoneBtn">Done</button>
+  </div>
+</div>
+
+<!-- passcode gate -->
+<div class="modal-bg" id="pcBg">
+  <div class="modal">
+    <h2>Manager passcode</h2>
+    <p class="sub" style="font-size:14.5px;color:var(--ink-soft);margin:8px 0 18px">Posting and removing jobs is manager-only. Enter the passcode to continue.</p>
+    <input id="pcInput" type="password" placeholder="Passcode" style="margin-bottom:8px" autocomplete="off">
+    <p id="pcError" style="display:none;color:#c0392b;font-size:13px;font-weight:600;margin-bottom:14px">That passcode isn't right. Try again.</p>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn ghost" id="pcCancel">Cancel</button>
+      <button class="btn" id="pcSubmit">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<!-- confirm delete -->
+<div class="modal-bg" id="cdBg">
+  <div class="modal">
+    <h2>Remove posting?</h2>
+    <p class="sub" id="cdText" style="font-size:14.5px;color:var(--ink-soft);margin:8px 0 22px"></p>
+    <div style="display:flex;gap:10px">
+      <button class="btn ghost" id="cdCancel">Keep it</button>
+      <button class="btn danger" id="cdConfirm">Remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- apply / application form -->
+<div class="modal-bg" id="apBg">
+  <div class="modal modal-wide">
+    <h2 id="apTitle">Apply</h2>
+    <p class="sub" id="apRole" style="font-size:14px;color:var(--ink-soft);margin:6px 0 20px"></p>
+    <div class="row">
+      <div class="field">
+        <label for="apName">Full name</label>
+        <input id="apName" placeholder="First and last">
+      </div>
+      <div class="field">
+        <label for="apEmail">Email</label>
+        <input id="apEmail" type="email" placeholder="you@email.com">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="apPhone">Phone</label>
+        <input id="apPhone" placeholder="(555) 555-5555">
+      </div>
+      <div class="field">
+        <label for="apAvail">Availability</label>
+        <select id="apAvail">
+          <option>Full-time</option><option>Part-time</option>
+          <option>Weekends</option><option>Flexible</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="apResume">Résumé link <span style="font-weight:400;color:var(--ink-soft)">(optional — Google Drive, LinkedIn, etc.)</span></label>
+      <input id="apResume" placeholder="https://">
+    </div>
+    <div class="field">
+      <label for="apMsg">Why are you a good fit? <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
+      <textarea id="apMsg" placeholder="A few sentences about your experience and interest."></textarea>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn ghost" id="apCancel">Cancel</button>
+      <button class="btn" id="apSubmit">Submit application</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- brand system ---------- */
+const BRANDS=[
+  {id:"brenz",  name:"Brenz Pizza Co.", short:"Brenz",   color:"#c0392b", deep:"#9a2c20", soft:"#f7e2de", initial:"B"},
+  {id:"ilforno",name:"Il Forno",        short:"Il Forno",color:"#d2362f", deep:"#a82822", soft:"#f9e3e1", initial:"F"},
+  {id:"cafe",   name:"Brenen's Café",   short:"Café",    color:"#b8973a", deep:"#977a2a", soft:"#f3ecd9", initial:"C"},
+  {id:"sazon",  name:"Sazón",           short:"Sazón",   color:"#1f2d5c", deep:"#16224a", soft:"#dde1ee", initial:"S"},
+  {id:"breezy", name:"Breezy",          short:"Breezy",  color:"#2a8fa8", deep:"#1f6e82", soft:"#d6edf3", initial:"Z"}
+];
+const byId=id=>BRANDS.find(b=>b.id===id);
+let activeBrand="all";  // "all" or a brand id
+let activeFilter="All";
+let activeState="All";
+
+/* ============================================================
+   EMAIL SETUP (Web3Forms)
+   1. Go to https://web3forms.com, enter the ownership inbox
+      address, and they email you an Access Key (a UUID).
+   2. Paste that key between the quotes below.
+   3. That's it — applications and ownership messages will email
+      to whatever address you used to create the key.
+   The access key is safe to keep in this file (it can only send
+   mail to your address; it can't read anything).
+   ============================================================ */
+const WEB3FORMS_ACCESS_KEY="0e719f0d-6e30-49a5-9b1e-4d3f5d9d6a0a";
+const EMAIL_FROM_NAME="Brenen's Team Portal";
+
+function emailConfigured(){
+  return WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY!=="YOUR_ACCESS_KEY_HERE";
+}
+async function sendEmail(fields){
+  const payload=Object.assign({access_key:WEB3FORMS_ACCESS_KEY,from_name:EMAIL_FROM_NAME},fields);
+  const res=await fetch('https://api.web3forms.com/submit',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+  });
+  const json=await res.json().catch(()=>({}));
+  if(!res.ok || !json.success){throw new Error(json.message||'Email failed to send');}
+  return json;
+}
+
+const store={
+  async get(k,d){
+    try{
+      if(window.storage && typeof window.storage.get==='function'){
+        const r=await window.storage.get(k,true);
+        return r?JSON.parse(r.value):d;
+      }
+      const raw=window.localStorage.getItem(k);
+      return raw?JSON.parse(raw):d;
+    }catch(e){return d;}
+  },
+  async set(k,v){
+    try{
+      if(window.storage && typeof window.storage.set==='function'){
+        await window.storage.set(k,JSON.stringify(v),true);
+        return;
+      }
+      window.localStorage.setItem(k,JSON.stringify(v));
+    }catch(e){}
+  }
+};
+
+const seedJobs=[
+  {id:1,brand:"brenz",title:"Pizzaiolo",dept:"Kitchen",loc:"Chapel Hill, NC",type:"Full-time",pay:"$18–$22 / hr",desc:"Hand-stretch our 24-hour aged dough, run the deck oven, and keep quality dialed in on every pie. Pizza experience preferred, but we'll train the right person.",ts:Date.now()-1000*60*60*20},
+  {id:2,brand:"brenz",title:"Shift Lead",dept:"Management",loc:"Durham, NC",type:"Full-time",pay:"$20–$23 / hr",desc:"Open or close the shop, coach the line, and own the day's numbers. A clear path toward store management for someone ready to step up.",ts:Date.now()-1000*60*60*70},
+  {id:3,brand:"ilforno",title:"Line Cook",dept:"Kitchen",loc:"Columbus, OH",type:"Full-time",pay:"$18–$21 / hr",desc:"Cook our Italian menu to spec, from pasta to entrees, and hold our health-department-plus standards on a busy line. Prior kitchen experience preferred.",ts:Date.now()-1000*60*60*44},
+  {id:4,brand:"cafe",title:"Lead Barista",dept:"Front of House",loc:"OSU Thompson Library, OH",type:"Full-time",pay:"$17–$20 / hr",desc:"Run the bar through the campus rush, dial in espresso, and mentor newer baristas. Open availability and a love for fast mornings is a plus.",ts:Date.now()-1000*60*60*96},
+  {id:5,brand:"sazon",title:"Prep Cook",dept:"Kitchen",loc:"Columbus, OH",type:"Part-time",pay:"$16–$18 / hr",desc:"Prep fresh ingredients daily, build to recipe, and keep the station clean and stocked. Great entry point for someone who wants to learn the kitchen.",ts:Date.now()-1000*60*60*150},
+  {id:6,brand:"breezy",title:"Catering Assistant",dept:"Catering",loc:"Columbus, OH",type:"Part-time",pay:"$16–$19 / hr",desc:"Set up and break down events, from boxed orders to full spreads. Reliable transportation and weekend flexibility needed.",ts:Date.now()-1000*60*60*210}
+];
+
+let jobs=[], mySubmissions=[];
+
+async function boot(){
+  jobs=await store.get('jobs_v2',null);
+  if(!jobs){jobs=seedJobs;await store.set('jobs_v2',jobs);}
+  // Note: ownership messages are NOT loaded here — employees never see others' messages.
+  buildBrandbar(); buildBrandSelects(); applyAccent(); renderFilters(); renderJobs(); renderMsgs();
+}
+
+/* nav tabs */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('show'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.view).classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* brand bar */
+function buildBrandbar(){
+  const bar=document.getElementById('brandbar');
+  const all=`<button class="bchip ${activeBrand==='all'?'active':''}" style="--bc:#1a1a1a" data-brand="all"><span class="dot"></span>All concepts</button>`;
+  const rest=BRANDS.map(b=>`<button class="bchip ${activeBrand===b.id?'active':''}" style="--bc:${b.color}" data-brand="${b.id}"><span class="dot"></span>${b.name}</button>`).join('');
+  bar.innerHTML=`<span class="blabel">Viewing</span>`+all+rest;
+}
+function setBrand(id){activeBrand=id;buildBrandbar();applyAccent();renderJobs();renderMsgs();updateHero();}
+/* delegated click — does not rely on functions being in global scope */
+document.getElementById('brandbar').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-brand]');
+  if(btn) setBrand(btn.getAttribute('data-brand'));
+});
+
+function applyAccent(){
+  const root=document.documentElement.style;
+  const mark=document.getElementById('mark');
+  if(activeBrand==='all'){
+    root.setProperty('--accent','#b8973a');root.setProperty('--accent-deep','#977a2a');root.setProperty('--accent-soft','#f3ecd9');
+    mark.style.background='#1a1a1a';mark.textContent='B';
+  }else{
+    const b=byId(activeBrand);
+    root.setProperty('--accent',b.color);root.setProperty('--accent-deep',b.deep);root.setProperty('--accent-soft',b.soft);
+    mark.style.background=b.color;mark.textContent=b.initial;
+  }
+}
+function updateHero(){
+  const tag=document.getElementById('heroTag'),title=document.getElementById('jobsTitle'),lede=document.getElementById('jobsLede');
+  if(activeBrand==='all'){
+    tag.textContent='All concepts';
+    title.innerHTML="One team, <em>five concepts</em>, room to grow.";
+    lede.textContent="Open roles across Brenz Pizza, Il Forno, Brenen's Café, Sazón, and Breezy. See something that fits — or pass it to someone who'd be a great addition.";
+  }else{
+    const b=byId(activeBrand);
+    tag.textContent=b.name;
+    title.innerHTML=`Now hiring at <em>${b.name}</em>.`;
+    lede.textContent=`Open roles at ${b.name}. See something that fits — or pass it to someone who'd be a great addition to the team.`;
+  }
+}
+
+/* brand dropdowns in forms */
+function buildBrandSelects(){
+  const opts=BRANDS.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');
+  document.getElementById('jBrand').innerHTML=opts;
+  document.getElementById('mBrand').innerHTML=opts;
+}
+
+/* filters */
+const DEPTS=["All","Front of House","Kitchen","Bakery","Catering","Management","Support / Office"];
+function renderFilters(){
+  document.getElementById('filters').innerHTML=DEPTS.map(d=>
+    `<button class="chip ${d===activeFilter?'active':''}" data-dept="${esc(d)}">${esc(d)}</button>`).join('');
+}
+function setFilter(d){activeFilter=d;renderFilters();renderJobs();}
+document.getElementById('filters').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-dept]');
+  if(btn) setFilter(btn.getAttribute('data-dept'));
+});
+
+/* derive a 2-letter state code from a location string like "Chapel Hill, NC" */
+const US_STATES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",DC:"Washington, D.C."};
+function stateOf(loc){
+  const m=(loc||'').match(/,\s*([A-Za-z]{2})\b\s*$/);
+  if(m){const code=m[1].toUpperCase();if(US_STATES[code])return code;}
+  return null;
+}
+function renderStateFilter(){
+  const sel=document.getElementById('stateFilter');
+  // states present in the postings the user could currently see (after concept filter)
+  const pool=activeBrand==='all'?jobs:jobs.filter(j=>j.brand===activeBrand);
+  const codes=[...new Set(pool.map(j=>stateOf(j.loc)).filter(Boolean))].sort((a,b)=>US_STATES[a].localeCompare(US_STATES[b]));
+  // if the current selection is no longer available, reset to All
+  if(activeState!=='All' && !codes.includes(activeState)) activeState='All';
+  sel.innerHTML=`<option value="All">All states</option>`+codes.map(c=>`<option value="${c}" ${c===activeState?'selected':''}>${esc(US_STATES[c])}</option>`).join('');
+  sel.style.display=codes.length?'':'none';
+}
+document.getElementById('stateFilter').addEventListener('change',e=>{
+  activeState=e.target.value;
+  renderJobs();
+});
+
+function ago(ts){const s=(Date.now()-ts)/1000;if(s<3600)return Math.max(1,Math.floor(s/60))+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago";}
+function esc(t){return (t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function renderJobs(){
+  renderStateFilter();
+  let list=activeBrand==='all'?jobs:jobs.filter(j=>j.brand===activeBrand);
+  if(activeFilter!=='All')list=list.filter(j=>j.dept===activeFilter);
+  if(activeState!=='All')list=list.filter(j=>stateOf(j.loc)===activeState);
+  const sorted=[...list].sort((a,b)=>b.ts-a.ts);
+  document.getElementById('jobCount').textContent=`${sorted.length} open role${sorted.length!==1?'s':''}`;
+  const g=document.getElementById('jobGrid');
+  if(!sorted.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><br>No openings here right now. Try another concept, state, or department.</div>`;return;}
+  g.innerHTML=sorted.map(j=>{const b=byId(j.brand)||{};return `
+    <article class="job" style="--jc:${b.color||'var(--accent)'}">
+      <div class="brandtag"><span class="dot"></span>${esc(b.name||'')}</div>
+      <div class="dept">${esc(j.dept)}</div>
+      <h3>${esc(j.title)}</h3>
+      <div class="meta">
+        <span class="pill">${esc(j.loc)}</span>
+        <span class="pill">${esc(j.type)}</span>
+        ${j.pay?`<span class="pill pay">${esc(j.pay)}</span>`:''}
+      </div>
+      <p class="desc">${esc(j.desc)}</p>
+      <div class="foot">
+        <span class="ago">Posted ${ago(j.ts)}</span>
+        <div class="foot-actions">
+          <button class="del" data-del="${j.id}" title="Remove this posting" aria-label="Remove posting">Remove</button>
+          <button class="apply" data-apply="${j.id}">Apply</button>
+        </div>
+      </div>
+    </article>`}).join('');
+}
+
+async function addJob(){
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('jTitle')||!v('jLoc')||!v('jDesc')){toast("Add a title, location, and description first.");return;}
+  if(!sessionUnlocked){ pendingAction='post'; openPasscode(); return; }
+  jobs.push({id:Date.now(),brand:v('jBrand'),title:v('jTitle'),dept:v('jDept'),loc:v('jLoc'),type:v('jType'),pay:v('jPay'),desc:v('jDesc'),ts:Date.now()});
+  await store.set('jobs_v2',jobs);
+  ['jTitle','jLoc','jPay','jDesc'].forEach(i=>document.getElementById(i).value='');
+  renderJobs();
+  modal("Opening posted","Your role is live on the board for the whole team to see.");
+}
+
+/* ---- manager-only actions (passcode gated): posting & deleting ---- */
+const MANAGER_PASSCODE="brenens2026";   // <-- change this to your real passcode
+let sessionUnlocked=false;              // ask once per session, then remember
+let pendingDeleteId=null;
+let pendingAction=null;                 // 'post' or 'delete'
+
+document.getElementById('jobGrid').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-del]');
+  if(!btn) return;
+  pendingDeleteId=Number(btn.getAttribute('data-del'));
+  if(sessionUnlocked){ confirmDelete(); }
+  else { pendingAction='delete'; openPasscode(); }
+});
+
+function openPasscode(){
+  document.getElementById('pcInput').value='';
+  document.getElementById('pcError').style.display='none';
+  document.getElementById('pcBg').classList.add('show');
+  setTimeout(()=>document.getElementById('pcInput').focus(),50);
+}
+function closePasscode(){document.getElementById('pcBg').classList.remove('show');pendingDeleteId=null;pendingAction=null;}
+
+function submitPasscode(){
+  const val=document.getElementById('pcInput').value.trim();
+  if(val===MANAGER_PASSCODE){
+    sessionUnlocked=true;
+    document.getElementById('pcBg').classList.remove('show');
+    if(pendingAction==='post'){ pendingAction=null; addJob(); }
+    else if(pendingAction==='delete'){ pendingAction=null; confirmDelete(); }
+  }else{
+    document.getElementById('pcError').style.display='block';
+    document.getElementById('pcInput').value='';
+    document.getElementById('pcInput').focus();
+  }
+}
+
+function confirmDelete(){
+  const job=jobs.find(j=>j.id===pendingDeleteId);
+  if(!job){pendingDeleteId=null;return;}
+  const b=byId(job.brand)||{};
+  document.getElementById('cdText').textContent=`Remove "${job.title}" at ${b.name||'this concept'}? This can't be undone.`;
+  document.getElementById('cdBg').classList.add('show');
+}
+function cancelDelete(){document.getElementById('cdBg').classList.remove('show');pendingDeleteId=null;}
+
+async function doDelete(){
+  jobs=jobs.filter(j=>j.id!==pendingDeleteId);
+  await store.set('jobs_v2',jobs);
+  document.getElementById('cdBg').classList.remove('show');
+  pendingDeleteId=null;
+  renderJobs();
+  toast("Posting removed.");
+}
+
+/* ---- apply to a posting (emails ownership) ---- */
+let applyingJobId=null;
+document.getElementById('jobGrid').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-apply]');
+  if(!btn) return;
+  applyingJobId=Number(btn.getAttribute('data-apply'));
+  openApply();
+});
+function openApply(){
+  const job=jobs.find(j=>j.id===applyingJobId);
+  if(!job)return;
+  const b=byId(job.brand)||{};
+  document.getElementById('apTitle').textContent=`Apply — ${job.title}`;
+  document.getElementById('apRole').textContent=`${b.name||''} · ${job.loc} · ${job.type}`;
+  ['apName','apEmail','apPhone','apResume','apMsg'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('apBg').classList.add('show');
+  setTimeout(()=>document.getElementById('apName').focus(),50);
+}
+function closeApply(){document.getElementById('apBg').classList.remove('show');applyingJobId=null;}
+
+async function submitApply(){
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('apName')||!v('apEmail')){toast("Name and email are required.");return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('apEmail'))){toast("That email doesn't look right.");return;}
+  const job=jobs.find(j=>j.id===applyingJobId);
+  const b=byId(job.brand)||{};
+  const btn=document.getElementById('apSubmit');
+  const orig=btn.textContent;
+
+  if(emailConfigured()){
+    btn.disabled=true; btn.textContent='Submitting…';
+    try{
+      await sendEmail({
+        subject:`Application: ${job.title} — ${b.name||''} (${job.loc})`,
+        replyto:v('apEmail'),
+        from_name:`${v('apName')} via Brenen's Portal`,
+        Position:job.title, Concept:b.name||'', Location:job.loc, Type:job.type,
+        Applicant_Name:v('apName'), Applicant_Email:v('apEmail'),
+        Phone:v('apPhone')||'—', Availability:v('apAvail'),
+        Resume_Link:v('apResume')||'—', Message:v('apMsg')||'—'
+      });
+    }catch(err){
+      btn.disabled=false; btn.textContent=orig;
+      toast("Couldn't submit right now. Check your connection and try again.");
+      return;
+    }
+    btn.disabled=false; btn.textContent=orig;
+  }
+
+  closeApply();
+  modal("Application submitted",
+    emailConfigured()
+      ? `Thanks — your application for ${job.title} was sent to our team. We'll be in touch by email.`
+      : `Thanks — your application for ${job.title} was received. (Email delivery isn't set up yet — add a Web3Forms key to have applications emailed automatically.)`);
+}
+
+/* messages — employees only ever see their OWN submissions from this session */
+function initials(n){return (n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()}
+function renderMsgs(){
+  const sorted=[...mySubmissions].sort((a,b)=>b.ts-a.ts);
+  const l=document.getElementById('msgList');
+  if(!sorted.length){l.innerHTML=`<div class="empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><br>Your messages to ownership will appear here after you send them. They're private — no one else on the team can see them.</div>`;return;}
+  l.innerHTML=sorted.map(m=>{const b=byId(m.brand)||{};return `
+    <div class="msg" style="--jc:${b.color||'var(--accent)'}">
+      <div class="head">
+        <div class="who">${esc(initials(m.name))}</div>
+        <span class="name">${esc(m.name)}</span>
+        <span class="brandmini">${esc(b.short||'')}</span>
+        <span class="topic">${esc(m.topic)}</span>
+        <span class="when">Sent ${ago(m.ts)}</span>
+      </div>
+      <div class="body">${esc(m.body)}</div>
+    </div>`}).join('');
+}
+
+async function addMsg(){
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('mName')||!v('mEmail')||!v('mBody')){toast("Name, email, and a message are all needed.");return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mEmail'))){toast("That email doesn't look right.");return;}
+  const entry={name:v('mName'),email:v('mEmail'),brand:v('mBrand'),topic:v('mTopic'),body:v('mBody'),ts:Date.now()};
+  const bName=(byId(entry.brand)||{}).name||entry.brand;
+  const btn=document.getElementById('sendMsgBtn');
+  const orig=btn.textContent;
+
+  // Email ownership (if configured)
+  if(emailConfigured()){
+    btn.disabled=true; btn.textContent='Sending…';
+    try{
+      await sendEmail({
+        subject:`Message to ownership — ${entry.topic} (${bName})`,
+        replyto:entry.email,
+        from_name:`${entry.name} via Brenen's Portal`,
+        Name:entry.name, Email:entry.email, Concept:bName, Topic:entry.topic, Message:entry.body
+      });
+    }catch(err){
+      btn.disabled=false; btn.textContent=orig;
+      toast("Couldn't send right now. Check your connection and try again.");
+      return;
+    }
+    btn.disabled=false; btn.textContent=orig;
+  }
+
+  // Keep a copy in storage as a backup record, and show only to this sender.
+  const inbox=await store.get('messages_v2',[]);
+  inbox.push(entry);
+  await store.set('messages_v2',inbox);
+  mySubmissions.push(entry);
+  ['mName','mEmail','mBody'].forEach(i=>document.getElementById(i).value='');
+  renderMsgs();
+  modal("Message sent",
+    emailConfigured()
+      ? "Your message was emailed to ownership. If it needs a reply, we'll reach you by email. Only ownership can see what you wrote."
+      : "Your message was saved. (Email delivery isn't set up yet — add a Web3Forms key to have these emailed automatically.)");
+}
+
+/* ui bits */
+let toastT;
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2800);}
+function modal(t,b){document.getElementById('mdTitle').textContent=t;document.getElementById('mdBody').textContent=b;document.getElementById('modalBg').classList.add('show');}
+function closeModal(){document.getElementById('modalBg').classList.remove('show');}
+document.getElementById('modalBg').onclick=e=>{if(e.target.id==='modalBg')closeModal();};
+document.getElementById('postJobBtn').addEventListener('click',addJob);
+document.getElementById('sendMsgBtn').addEventListener('click',addMsg);
+document.getElementById('modalDoneBtn').addEventListener('click',closeModal);
+document.getElementById('pcCancel').addEventListener('click',closePasscode);
+document.getElementById('pcSubmit').addEventListener('click',submitPasscode);
+document.getElementById('pcInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitPasscode();});
+document.getElementById('pcBg').onclick=e=>{if(e.target.id==='pcBg')closePasscode();};
+document.getElementById('cdCancel').addEventListener('click',cancelDelete);
+document.getElementById('cdConfirm').addEventListener('click',doDelete);
+document.getElementById('cdBg').onclick=e=>{if(e.target.id==='cdBg')cancelDelete();};
+document.getElementById('apCancel').addEventListener('click',closeApply);
+document.getElementById('apSubmit').addEventListener('click',submitApply);
+document.getElementById('apBg').onclick=e=>{if(e.target.id==='apBg')closeApply();};
+
+boot();
+</script>
+</body>
+</html>
